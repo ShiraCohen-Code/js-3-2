@@ -1,9 +1,44 @@
-// ב
+// ג
 let wordToGuess = "Apple", hiddenWord = "", wrongGuesses = 0;
+let startDate;
+const MS_PER_SECOND = 1000;
+const SECONDS_PER_MINUTE = 60;
 
 function start() {
+    startDate = new Date();
     hiddenWord = "_".repeat(wordToGuess.length);
     render();
+}
+
+function secondsFromDate(date) {
+    const endDate = new Date();
+    let time = endDate - date;
+    return Math.floor(time / MS_PER_SECOND);
+}
+
+function formatDuration(time) {
+    const minutes = Math.floor(time / SECONDS_PER_MINUTE);
+    const seconds = time % SECONDS_PER_MINUTE;
+    let minutesText = "";
+    if (minutes === 1)
+        minutesText = "דקה";
+    else if (minutes > 1) {
+        minutesText = `${minutes} דקות`;
+    }
+
+    let secondsText = "";
+    if (seconds === 1)
+        secondsText = "שנייה";
+    else if (seconds > 1 || time === 0) {
+        secondsText = `${seconds} שניות`;
+    }
+
+    if (minutesText !== "" && secondsText !== "")
+        return `${minutesText} ו-${secondsText}`;
+    else if (minutesText !== "" && secondsText === "")
+        return `${minutesText}`;
+    else 
+        return `${secondsText}`;
 }
 
 
@@ -43,7 +78,9 @@ function render() {
         else {
             document.body.innerHTML += `<p>אופסססס</p>`;
         }
+
         document.body.innerHTML += `<p>המילה: ${wordToGuess}</p>`;
+        document.body.innerHTML += `<p>משך המשחק: ${formatDuration(secondsFromDate(startDate))}</p>`;
     }
 }
 
@@ -69,3 +106,4 @@ function chooseLetter(letter) {
 }
 
 start();
+

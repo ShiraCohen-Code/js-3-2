@@ -121,5 +121,10 @@ function chooseLetter(letter) {
     render();
 }
 
+for (let i = 0; i <= 7; i++) {
+    const image = new Image();
+    image.src = `images/${i}.svg`;
+}
+
 start();
 

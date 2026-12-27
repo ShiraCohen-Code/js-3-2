@@ -53,12 +53,12 @@ function formatDuration(time) {
 
 function renderWord() {
     let letters = hiddenWord.split("");
-    document.body.innerHTML += `<p><span dir="ltr">${letters.join(" ")}</span></p>`;
+    document.body.innerHTML += `<p class="word" ><span dir="ltr">${letters.join(" ")}</span></p>`;
 }
 
 
 function renderImage() {
-    document.body.innerHTML += `<img src="images/${wrongGuesses}.svg">`;
+    document.body.innerHTML += `<img class="gallows" src="images/${wrongGuesses}.svg">`;
 }
 
 
@@ -72,7 +72,7 @@ function renderKeyboard() {
         if (guesses.includes(letter)) {
             disabled = 'disabled="disabled"';
         }
-        document.body.innerHTML += `<button ${disabled} onclick="chooseLetter('${letter}')">${letter}</button>`;
+        document.body.innerHTML += `<button class="key" ${disabled} onclick="chooseLetter('${letter}')">${letter}</button>`;
     }
 
 }
@@ -87,15 +87,15 @@ function render() {
     }
     else {
         if (hiddenWord === wordToGuess) {
-            document.body.innerHTML += `<p>כל הכבוד!</p>`;
+            document.body.innerHTML += `<h2 class="result win" >כל הכבוד!</h2>`;
         }
         else {
-            document.body.innerHTML += `<p>אופסססס</p>`;
+            document.body.innerHTML += `<h2 class="result lose" >אופסססס</h2>`;
         }
 
-        document.body.innerHTML += `<p>המילה: ${wordToGuess}</p>`;
-        document.body.innerHTML += `<p>משך המשחק: ${formatDuration(secondsFromDate(startDate))}</p>`;
-        document.body.innerHTML += `<p><button onclick="start()">משחק חדש</button></p>`;
+        document.body.innerHTML += `<p dir="rtl">המילה: ${wordToGuess}</p>`;
+        document.body.innerHTML += `<p dir="rtl">משך המשחק: ${formatDuration(secondsFromDate(startDate))}</p>`;
+        document.body.innerHTML += `<p><button class="new-game"  onclick="start()">משחק חדש</button></p>`;
     }
 }
 
